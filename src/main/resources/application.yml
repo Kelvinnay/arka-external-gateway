@@ -1,0 +1,27 @@
+server:
+  port: 8080 # The gateway will run on this port
+
+spring:
+  application:
+    name: external-gateway
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: product-service-route
+              uri: lb://product-service
+              predicates:
+                - Path=/api/v1/product/**
+
+            - id: inventory-service-route
+              uri: lb://inventory-service
+              predicates:
+                - Path=/inventory/**
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
